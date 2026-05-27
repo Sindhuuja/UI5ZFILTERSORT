@@ -1,0 +1,174 @@
+<mvc:View
+    controllerName="com.fiori.ztask.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+    displayBlock="true">
+
+    <Page title="Order Details" showNavButton="false">
+
+        <headerContent>
+            <Button
+                text="Item Data"
+                type="Emphasized"
+                icon="sap-icon://detail-view"
+                press="onNavToView2" />
+        </headerContent>
+
+        <content>
+            <VBox>
+
+                <!-- =====================================================
+                     FILTERBAR — sap.ui.comp.filterbar.FilterBar
+                     search event  → onGoFilter  (Go button)
+                     clear  event  → onClearFilter (Clear button)
+                     All 3 filter controls are populated from table data
+                     ===================================================== -->
+                <fb:FilterBar
+                    id="fbOrder"
+                    useToolbar="false"
+                    showClearOnFB="true"
+                    search="onGoFilter"
+                    clear="onClearFilter"
+                    showFilterConfiguration="false">
+
+                    <fb:filterGroupItems>
+
+                        <!-- Filter 1: Payment Mode — ComboBox -->
+                        <fb:FilterGroupItem
+                            name="Pmtmd"
+                            label="Payment Mode"
+                            groupName="Group1"
+                            visibleInFilterBar="true">
+                            <fb:control>
+                                <ComboBox
+                                    id="cbPmtmd"
+                                    placeholder="Select Payment Mode"
+                                    width="200px" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <!-- Filter 2: Order Number — ComboBox -->
+                        <fb:FilterGroupItem
+                            name="Ono"
+                            label="Order Number"
+                            groupName="Group1"
+                            visibleInFilterBar="true">
+                            <fb:control>
+                                <ComboBox
+                                    id="cbOno"
+                                    placeholder="Select Order Number"
+                                    width="200px" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <!-- Filter 3: Order Year — MultiComboBox -->
+                        <fb:FilterGroupItem
+                            name="Year"
+                            label="Order Year"
+                            groupName="Group1"
+                            visibleInFilterBar="true">
+                            <fb:control>
+                                <MultiComboBox
+                                    id="mcbYear"
+                                    placeholder="Select Year(s)"
+                                    width="220px" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+
+                <!-- =====================================================
+                     HEADER TABLE — bound to headerModel>/headers
+                     ===================================================== -->
+                <Table
+                    id="headerTable"
+                    items="{headerModel>/headers}"
+                    noDataText="No data found."
+                    class="sapUiSmallMarginTop">
+
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Order Details" />
+                            <ToolbarSpacer />
+                            <Button
+                                icon="sap-icon://refresh"
+                                tooltip="Refresh"
+                                press="onRefreshHeader" />
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column width="150px"><Text text="Order Number" /></Column>
+                        <Column width="160px"><Text text="Order Date" /></Column>
+                        <Column width="180px"><Text text="Payment Mode" /></Column>
+                        <Column width="100px" hAlign="Center"><Text text="Actions" /></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+
+                                <!-- Order Number: always read-only (key field) -->
+                                <Input value="{headerModel>Ono}" editable="false"/>
+
+                                <!-- Order Date
+                                     Display : Text in "dd.MM.yyyy"
+                                     Edit    : DatePicker — valueFormat matches formatDate() in controller -->
+                                <HBox>
+                                    <Input
+                                        value="{headerModel>Odate}"
+                                        visible="{= !${headerModel>editMode} }" />
+                                    <DatePicker
+                                        value="{path: 'headerModel>Odate',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd.MM.yyyy'} }"
+                                        width="150px"
+                                        visible="{= !!${headerModel>editMode} }" />
+                                </HBox>
+
+                                <!-- Payment Mode
+                                     Display : Text
+                                     Edit    : ComboBox -->
+                                <HBox>
+                                    <Input
+                                        value="{headerModel>Pmtmd}"
+                                        visible="{= !${headerModel>editMode} }" />
+                                    <ComboBox
+                                        selectedKey="{headerModel>Pmtmd}"
+                                        width="150px"
+                                        visible="{= !!${headerModel>editMode} }">
+                                        <core:Item key="C" text="C - Cash" />
+                                        <core:Item key="D" text="D - Debit Card" />
+                                        <core:Item key="N" text="N - Net Banking" />
+                                        <core:Item key="U" text="U - UPI" />
+                                    </ComboBox>
+                                </HBox>
+
+                                <!-- Edit / Save toggle -->
+                                <HBox justifyContent="Center">
+                                    <Button
+                                        icon="sap-icon://edit"
+                                        type="Transparent"
+                                        tooltip="Edit"
+                                        visible="{= !${headerModel>editMode} }"
+                                        press="onEditRow" />
+                                    <Button
+                                        icon="sap-icon://save"
+                                        type="Accept"
+                                        tooltip="Save"
+                                        visible="{= !!${headerModel>editMode} }"
+                                        press="onSaveRow" />
+                                </HBox>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

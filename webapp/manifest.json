@@ -1,0 +1,81 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "com.filtersort",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}"
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+    "flexEnabled": false,
+
+    "dependencies": {
+      "minUI5Version": "1.147.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.filtersort.i18n.i18n"
+        }
+      }
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "viewType": "XML",
+        "path": "com.filtersort.view",
+        "async": true
+      },
+
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": "",
+          "target": "TargetView1"
+        }
+      ],
+
+      "targets": {
+        "TargetView1": {
+          "viewName": "View1",
+          "viewId": "View1"
+        }
+      }
+    },
+
+    "rootView": {
+      "viewName": "com.filtersort.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    }
+  }
+}

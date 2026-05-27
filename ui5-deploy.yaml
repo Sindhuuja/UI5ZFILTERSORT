@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: com.filtersort
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: S49
+          url: http://192.168.110.43:8001
+          client: '100'
+        app:
+          name: ZDEPLOY
+          package: ZDEPLOY_S
+          transport: S49K903532
+        exclude:
+          - /test/
